@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10KT南インド水産株式会社 - システム</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #000000;
+            --main: #00FF00;
+            --secondary: #33CCFF;
+            --highlight: #FF00FF;
+            --accent: #FFFF00;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        @keyframes scanlines {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 0 100%;
+            }
+        }
+        
+        @keyframes flicker {
+            0% {
+                opacity: 0.9;
+            }
+            5% {
+                opacity: 0.8;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            20% {
+                opacity: 0.9;
+            }
+            70% {
+                opacity: 0.9;
+            }
+            72% {
+                opacity: 0.6;
+            }
+            74% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0.9;
+            }
+        }
+        
+        @keyframes blink {
+            0%, 49% {
+                opacity: 1;
+            }
+            50%, 100% {
+                opacity: 0;
+            }
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--main);
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+            line-height: 1.4;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            background-image: radial-gradient(
+                circle at center,
+                rgba(0, 255, 0, 0.1) 0%,
+                rgba(0, 0, 0, 0.5) 100%
+            );
+        }
+        
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                transparent 50%,
+                rgba(0, 0, 0, 0.1) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 1000;
+            pointer-events: none;
+            animation: scanlines 0.5s linear infinite;
+            opacity: 0.3;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(18, 16, 16, 0.1);
+            z-index: 1001;
+            pointer-events: none;
+            animation: flicker 5s infinite;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        /* Header Styles */
+        .system-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--main);
+            padding-bottom: 10px;
+            font-family: 'Press Start 2P', cursive;
+            text-shadow: 0 0 5px var(--main);
+            letter-spacing: 2px;
+        }
+        
+        .system-header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            transform: perspective(300px) rotateX(2deg);
+            display: inline-block;
+        }
+        
+        .system-header p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Main Window */
+        .window {
+            border: 3px solid var(--main);
+            background-color: rgba(0, 0, 0, 0.8);
+            margin-bottom: 20px;
+            position: relative;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+        
+        .window-header {
+            background-color: var(--main);
+            color: var(--background);
+            padding: 5px 10px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+        }
+        
+        .window-controls {
+            display: flex;
+        }
+        
+        .window-control {
+            width: 12px;
+            height: 12px;
+            background-color: var(--background);
+            border: 2px solid rgba(0, 0, 0, 0.5);
+            margin-left: 5px;
+            cursor: pointer;
+        }
+        
+        .window-content {
+            padding: 15px;
+            overflow: auto;
+            max-height: 450px;
+        }
+        
+        /* Menu Bar */
+        .menu-bar {
+            display: flex;
+            background-color: var(--main);
+            color: var(--background);
+            margin-bottom: 20px;
+        }
+        
+        .menu-item {
+            padding: 5px 15px;
+            cursor: pointer;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+        }
+        
+        .menu-item:hover {
+            background-color: var(--highlight);
+        }
+        
+        /* Content Styles */
+        h2 {
+            color: var(--secondary);
+            margin: 15px 0;
+            border-bottom: 1px solid var(--secondary);
+            padding-bottom: 5px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px;
+            text-shadow: 0 0 5px var(--secondary);
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-shadow: 0 0 2px var(--main);
+        }
+        
+        .highlight {
+            color: var(--highlight);
+            font-weight: bold;
+        }
+        
+        .accent {
+            color: var(--accent);
+        }
+        
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 16px;
+        }
+        
+        .data-table th {
+            background-color: var(--main);
+            color: var(--background);
+            text-align: left;
+            padding: 8px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+        }
+        
+        .data-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.3);
+        }
+        
+        .data-table tr:hover {
+            background-color: rgba(0, 255, 0, 0.1);
+        }
+        
+        /* Button Styles */
+        .button {
+            display: inline-block;
+            background-color: var(--main);
+            color: var(--background);
+            padding: the;
+            border: none;
+            cursor: pointer;
+            font-family: 'Press Start 2P', cursive;
+            text-transform: uppercase;
+            padding: 8px 15px;
+            margin: 5px;
+            box-shadow: 
+                inset -3px -3px 0px rgba(0, 0, 0, 0.5),
+                inset 3px 3px 0px rgba(255, 255, 255, 0.5);
+            position: relative;
+            transition: all 0.1s;
+        }
+        
+        .button:active {
+            box-shadow: 
+                inset 3px 3px 0px rgba(0, 0, 0, 0.5),
+                inset -3px -3px 0px rgba(255, 255, 255, 0.5);
+            top: 2px;
+        }
+        
+        /* Status Bar */
+        .status-bar {
+            background-color: var(--main);
+            color: var(--background);
+            padding: 5px 10px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 16px;
+            background-color: var(--main);
+            margin-left: 5px;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+        }
+        
+        /* Grid Element */
+        .grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 0, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 0, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        /* Company Info Section */
+        .company-info {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px dashed var(--secondary);
+        }
+        
+        .contact-info {
+            color: var(--accent);
+            margin-top: 15px;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid var(--accent);
+        }
+        
+        /* Product Categories */
+        .category {
+            margin-top: 25px;
+            border-top: 2px solid var(--secondary);
+            padding-top: 10px;
+        }
+        
+        .category-title {
+            color: var(--highlight);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .category-title::before {
+            content: "■";
+            margin-right: 10px;
+            color: var(--highlight);
+        }
+        
+        /* Pixel Art Icons */
+        .pixel-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background-color: currentColor;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        
+        .loading-bar {
+            width: 100%;
+            height: 20px;
+            background-color: rgba(0, 255, 0, 0.1);
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loading-bar::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background-color: var(--main);
+            animation: loading 2s infinite;
+            width: 30%;
+        }
+        
+        @keyframes loading {
+            0% {
+                left: -30%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="system-header">
+            <h1>10KT南インド水産株式会社</h1>
+            <p>SYSTEM VERSION 2.3.4 // INITIALIZED</p>
+        </header>
+        
+        <div class="menu-bar">
+            <div class="menu-item">FILE</div>
+            <div class="menu-item">VIEW</div>
+            <div class="menu-item">SEARCH</div>
+            <div class="menu-item">HELP</div>
+        </div>
+        
+        <div class="window">
+            <div class="window-header">
+                <span>COMPANY_PROFILE.DAT</span>
+                <div class="window-controls">
+                    <div class="window-control"></div>
+                    <div class="window-control"></div>
+                    <div class="window-control"></div>
+                </div>
+            </div>
+            <div class="window-content">
+                <h2>// 会社概要</h2>
+                <div class="loading-bar"></div>
+                <p>拝啓</p>
+                <p>平素は格別のご高配を賜り、厚く御礼申し上げます。このたび、弊社の概要および取扱商品に関する資料をお送りいたしますので、ご査収のほどよろしくお願い申し上げます。</p>
+                
+                <p>さて、初めまして。私、<span class="highlight">テンケーティー(10KT)日本営業課長の関谷高史</span>と申します。弊社は南インドにて海産物の卸売を行っており、約100年前に南インドの漁村パレヤパで漁業・販売を開始したのが起源です。現在では、南インド全域およびパレヤパで水揚げされた新鮮かつ高品質な鮮魚を、本社工場（ティルチラパリ）で検品・グレード分けし、南インド全土およびドバイへ出荷しております。</p>
+                
+                <p><span class="accent">来年2月より、私が品質管理の監督を務めることとなり、日本市場への新規参入を目指しております。</span>保存方法（鮮魚・冷凍）、加工方法、輸送方法についても、御社のご要望に応じて柔軟に対応いたします。</p>
+                
+                <h2>// 企業理念と取り組み</h2>
+                <div class="grid">
+                    <p>弊社は地域貢献にも力を入れており、安定したインフラ、新しい病院や学校をタミールナドゥ州に届けることを目指しています。<span class="highlight">南インドの採れたて新鮮なシーフードを世界中の食卓へ</span>お届けするため、全力で取り組んでまいります。</p>
+                    <p>何卒ご高配を賜りますようお願い申し上げます。</p>
+                    <p>敬具</p>
+                </div>
+                
+                <div class="contact-info">
+                    テンケーティー 日本営業課長 関谷 高史<br>
+                    電話番号：+91-8623942689<br>
+                    （LINE またはWhatsAppも同番号でご連絡いただけます）
+                    <span class="cursor"></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="window">
+            <div class="window-header">
+                <span>PRODUCT_LIST.EXE</span>
+                <div class="window-controls">
+                    <div class="window-control"></div>
+                    <div class="window-control"></div>
+                    <div class="window-control"></div>
+                </div>
+            </div>
+            <div class="window-content">
+                <h2>// 取扱商品一覧</h2>
+                
+                <div class="category">
+                    <div class="category-title">エビ・ロブスター・カニ類</div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>品目（和名）</th>
+                                <th>学名</th>
+                                <th>英名</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>シータイガーエビ</td>
+                                <td>Penaeus monodon</td>
+                                <td>Sea tiger prawns</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>ホワイト インドエビ</td>
+                                <td>Penaeus indicus</td>
+                                <td>Indian White shrimp</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>フラワーエビ</td>
+                                <td>Penaeus semisulcatus</td>
+                                <td>Flower shrimp</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>ブラックタイガーエビ</td>
+                                <td>Penaeus monodon</td>
+                                <td>Black Tiger Shrimp</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>バナメイエビ</td>
+                                <td>Litopenaeus vannamei</td>
+                                <td>Vanamei shrimp</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>クダヒゲエビ</td>
+                                <td>Solenocera Hextii</td>
+                                <td>Deep-sea mud shrimp</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>赤エビ</td>
+                                <td>Aristeus alcocki</td>
+                                <td>Arabian red shrimp</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>アキアミ</td>
+                                <td>Acetes indicus</td>
+                                <td>Jawla paste shrimp</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>オニテナガエビ</td>
+                                <td>Macrobrachium rosenbergii</td>
+                                <td>Giant river prawn</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>ケブカイセエビ</td>
+                                <td>Panulirus Homarus</td>
+                                <td>Scalloped spiny lobster</td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td>ワタリガニ</td>
+                                <td>Portunus pelagicus</td>
+                                <td>Swimming blue crab</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="category">
+                    <div class="category-title">イカ・タコ類</div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>品目（和名）</th>
+                                <th>学名</th>
+                                <th>英名</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>12</td>
+                                <td>ヤリイカ</td>
+                                <td>Loligo duvaucell</td>
+                                <td>Indian Ocean Squid</td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td>モンゴウイカ</td>
+                                <td>Sepia pharaonis</td>
+                                <td>Pharaoh cuttlefish</td>
+                            </tr>
+                            <tr>
+                                <td>14</td>
+                                <td>ケンサキイカ</td>
+                                <td>Doryteuthis sibogae</td>
+                                <td>Loliginid squid</td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td>イイダコ</td>
+                                <td>Octopus membranaceus</td>
+                                <td>Webfoot octopus</td>
+                            </tr>
+                            <tr>
+                                <td>16</td>
+                                <td>マダコ</td>
+                                <td>Octopus vulgaris</td>
+                                <td>Common octopus</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="category">
+                    <div class="category-title">魚類</div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>品目（和名）</th>
+                                <th>学名</th>
+                                <th>英名</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>17</td>
+                                <td>キハダマグロ</td>
+                                <td>Thunnus albacares</td>
+                                <td>Yellowfin Tuna</td>
+                            </tr>
+                            <tr>
+                                <td>18</td>
+                                <td>カツオ</td>
+                                <td>Katsuwonus pelamis</td>
+                                <td>Skipjack tuna</td>
+                            </tr>
+                            <tr>
+                                <td>19</td>
+                                <td>マナガツオ</td>
+                                <td>Pampus argenteus</td>
+                                <td>Pomfret</td>
+                            </tr>
+                            <tr>
+                                <td>20</td>
+                                <td>イソフエフキ</td>
+                                <td>Lethrinus mahsena</td>
+                                <td>Sky emperor</td>
+                            </tr>
+                            <tr>
+                                <td>21</td>
+                                <td>アカハタ</td>
+                                <td>Epinephelus diacanthus</td>
+                                <td>Grouper</td>
+                            </tr>
+                            <tr>
+                                <td>22</td>
+                                <td>ヨコフエダイ</td>
+                                <td>Lutjanus malabaricus</td>
+                                <td>Malabar blood snapper</td>
+                            </tr>
+                            <tr>
+                                <td>23</td>
+                                <td>赤舌平目</td>
+                                <td>Cynoglossus joyneri</td>
+                                <td>Günther tongue snapper</td>
+                            </tr>
+                            <tr>
+                                <td>24</td>
+                                <td>ヒラメ</td>
+                                <td>Hippoglossoides dubius</td>
+                                <td>Flathead flounder</td>
+                            </tr>
+                            <tr>
+                                <td>25</td>
+                                <td>さわら</td>
+                                <td>Scomberomorus cavalla</td>
+                                <td>Kingfish</td>
+                            </tr>
+                            <tr>
+                                <td>26</td>
+                                <td>ゴマフエダイ</td>
+                                <td>Lutjanus argentimaculatus</td>
+                                <td>Red Snapper</td>
+                            </tr>
+                            <tr>
+                                <td>27</td>
+                                <td>ニシン</td>
+                                <td>Sardinella Lonagiceps</td>
+                                <td>Indian oil sardine</td>
+                            </tr>
+                            <tr>
+                                <td>28</td>
+                                <td>カタクチイワシ</td>
+                                <td>Stolephorus commersonnii</td>
+                                <td>Commerson's anchovy</td>
+                            </tr>
+                            <tr>
+                                <td>29</td>
+                                <td>グルクマ</td>
+                                <td>Rastrelliger kanagurta</td>
+                                <td>Indian mackerel</td>
+                            </tr>
+                            <tr>
+                                <td>30</td>
+                                <td>パールスポット</td>
+                                <td>Etroplus suratensis</td>
+                                <td>Green chromide</td>
+                            </tr>
+                            <tr>
+                                <td>31</td>
+                                <td>ロフー</td>
+                                <td>Labeo rohita</td>
+                                <td>Rofu</td>
+                            </tr>
+                            <tr>
+                                <td>32</td>
+                                <td>カトラ</td>
+                                <td>Catla</td>
+                                <td>Catla</td>
+                            </tr>
+                            <tr>
+                                <td>33</td>
+                                <td>トラカマス</td>
+                                <td>Sphyraena Jello</td>
+                                <td>Barracuda</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <p class="accent">※価格表については別途お問い合わせください。</p>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="button">お問い合わせ</button>
+                    <button class="button">印刷</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <div>SYSTEM: READY</div>
+            <div>MEMORY: 640K</div>
+            <div>CONNECTION: ONLINE</div>
+        </div>
+    </div>
+    
+    <script>
+        // Simple typewriter effect for retro feel
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.button');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'translateY(2px)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(0)';
+                    }, 100);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
