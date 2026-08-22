@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Celeste株式会社 コーポレートサイト ワイヤーフレーム">
+    <title>Celeste株式会社 | Wireframe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           GL-4: カラー変数 — 全カラーを :root に一元定義
+           本番移行時は下記の値のみを差し替えれば全体へ反映される
+           ========================================================= */
+        :root {
+            /* Brand Colors (プレースホルダ: 本番で正式値に差し替え) */
+            --color-primary: #4A90E2;              /* Celeste Blue */
+            --color-primary-dark: #2E5F8F;
+            --color-primary-light: #87B8E8;
+            --color-primary-pale: #EAF3FC;
+
+            /* Accent */
+            --color-accent: #F5A623;
+            --color-accent-dark: #C7841B;
+
+            /* Neutrals */
+            --color-text: #1A1A1A;
+            --color-text-secondary: #4A4A4A;
+            --color-text-muted: #8A8A8A;
+            --color-text-inverse: #FFFFFF;
+
+            /* Backgrounds */
+            --color-bg: #FFFFFF;
+            --color-bg-alt: #F5F8FB;
+            --color-bg-dark: #1A2332;
+            --color-bg-overlay: rgba(26, 35, 50, 0.72);
+
+            /* Borders */
+            --color-border: #E0E6ED;
+            --color-border-strong: #C4CDD5;
+
+            /* State */
+            --color-success: #3DB07B;
+            --color-warning: #F5A623;
+            --color-error: #E24A4A;
+
+            /* =====================================================
+               GL-3: 白銀比 (1:√2 ≈ 1:1.414) に基づくスペーシング
+               ===================================================== */
+            --ratio: 1.414;
+            --sp-0: 4px;
+            --sp-1: 8px;                            /* base */
+            --sp-2: 11.31px;                        /* 8 × 1.414 */
+            --sp-3: 16px;                           /* 8 × 2 */
+            --sp-4: 22.63px;                        /* 8 × 1.414² */
+            --sp-5: 32px;                           /* 8 × 4 */
+            --sp-6: 45.25px;                        /* 8 × 1.414³ */
+            --sp-7: 64px;                           /* 8 × 8 */
+            --sp-8: 90.51px;                        /* 8 × 1.414⁵ */
+            --sp-9: 128px;                          /* 8 × 16 */
+
+            /* =====================================================
+               GL-2: ロゴブロック余白 A (--spacing-logo)
+               レスポンシブに clamp で調整
+               ===================================================== */
+            --spacing-logo: clamp(16px, 4vw, 32px);
+
+            /* Typography Scale (白銀比 1.414 に近接) */
+            --fs-xs: 12px;
+            --fs-sm: 14px;
+            --fs-base: 16px;
+            --fs-md: 18px;
+            --fs-lg: 22px;                          /* 16 × 1.414 */
+            --fs-xl: 32px;                          /* 16 × 2 */
+            --fs-2xl: 45px;                         /* 16 × 1.414³ */
+            --fs-3xl: 64px;                         /* 16 × 4 */
+            --fs-hero: clamp(36px, 6.4vw, 72px);
+
+            /* =====================================================
+               GL-5: 和欧混植 — フォント定義
+               ===================================================== */
+            --font-en: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+            --font-ja: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+            --font-mixed: 'Montserrat', 'Noto Sans JP', sans-serif;
+
+            /* Layout */
+            --container-max: 1200px;
+            --header-h: 80px;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+
+            /* Motion / Shadow */
+            --shadow-sm: 0 2px 8px rgba(26, 35, 50, 0.06);
+            --shadow-md: 0 8px 24px rgba(26, 35, 50, 0.10);
+            --shadow-lg: 0 16px 48px rgba(26, 35, 50, 0.14);
+            --transition-base: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Wireframe Guide */
+            --wf-outline: 1px dashed rgba(74, 144, 226, 0.55);
+            --wf-fill: rgba(74, 144, 226, 0.04);
+        }
+
+        /* Reset ------------------------------------------------------ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-ja);
+            font-size: var(--fs-base);
+            line-height: 1.75;
+            color: var(--color-text);
+            background: var(--color-bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img,
+        svg,
+        video {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color var(--transition-base);
+        }
+
+        a:hover {
+            color: var(--color-primary);
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        ul,
+        ol {
+            list-style: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.02em;
+        }
+
+        /* GL-5: 和欧混植 helper class ------------------------------- */
+        .en {
+            font-family: var(--font-en);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .ja {
+            font-family: var(--font-ja);
+        }
+
+        /* Container -------------------------------------------------- */
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-inline: auto;
+            padding-inline: clamp(20px, 5vw, 40px);
+        }
+
+        /* =========================================================
+           GL-1 / GL-2: ロゴブロック（横組み + 余白A 破線ガイド）
+           ========================================================= */
+        .logo {
+            display: inline-flex;
+            flex-direction: row;      /* GL-1: 横組み */
+            align-items: center;
+            gap: var(--sp-2);
+            padding: var(--spacing-logo);   /* GL-2: 余白A */
+            outline: var(--wf-outline);     /* WF可視化: 破線枠 */
+            outline-offset: -1px;
+            background: var(--wf-fill);
+            border-radius: var(--radius-sm);
+            transition: outline-color var(--transition-base);
+        }
+
+        .logo:hover {
+            outline-color: var(--color-primary);
+        }
+
+        .logo__mark {
+            /* GL-3: SVGは 45:32 ≈ √2:1 の白銀比 */
+            width: 45px;
+            height: 32px;
+            flex-shrink: 0;
+            color: var(--color-primary);
+        }
+
+        .logo__text {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            font-family: var(--font-en);
+            font-size: var(--fs-lg);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--color-text);
+            line-height: 1;
+        }
+
+        .logo__text .suffix {
+            font-family: var(--font-ja);
+            font-size: var(--fs-sm);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: var(--color-text-secondary);
+        }
+
+        /* Header ----------------------------------------------------- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: saturate(180%) blur(12px);
+            -webkit-backdrop-filter: saturate(180%) blur(12px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .site-header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--sp-5);
+            min-height: var(--header-h);
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(16px, 3vw, 36px);
+        }
+
+        .site-nav__list {
+            display: flex;
+            align-items: center;
+            gap: clamp(12px, 2.5vw, 28px);
+        }
+
+        .site-nav__link {
+            font-family: var(--font-en);        /* GL-5: ナビは英字font */
+            font-size: var(--fs-sm);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            position: relative;
+            padding-block: var(--sp-1);
+        }
+
+        .site-nav__link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 100%;
+            bottom: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: right var(--transition-base);
+        }
+
+        .site-nav__link:hover::after,
+        .site-nav__link[aria-current="page"]::after {
+            right: 0;
+        }
+
+        .site-nav__link .ja-sub {
+            display: block;
+            font-family: var(--font-ja);
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            color: var(--color-text-muted);
+            text-transform: none;
+            margin-top: 2px;
+        }
+
+        /* Buttons ---------------------------------------------------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--sp-1);
+            font-family: var(--font-en);        /* GL-5: ボタンは英字font */
+            font-size: var(--fs-sm);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: var(--sp-3) var(--sp-5);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+            white-space: nowrap;
+            border: 2px solid transparent;
+            min-height: 44px;
+        }
+
+        .btn--primary {
+            background: var(--color-primary);
+            color: var(--color-text-inverse);
+        }
+
+        .btn--primary:hover {
+            background: var(--color-primary-dark);
+            color: var(--color-text-inverse);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn--outline {
+            background: transparent;
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .btn--outline:hover {
+            background: var(--color-primary);
+            color: var(--color-text-inverse);
+        }
+
+        .btn--ghost {
+            background: transparent;
+            color: var(--color-text);
+            padding-inline: var(--sp-3);
+        }
+
+        .btn--ghost:hover {
+            background: var(--color-primary-pale);
+            color: var(--color-primary);
+        }
+
+        .btn--lg {
+            padding: var(--sp-4) var(--sp-6);
+            font-size: var(--fs-base);
+            min-height: 56px;
+        }
+
+        .btn__arrow {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-base);
+        }
+
+        .btn:hover .btn__arrow {
+            transform: translateX(4px);
+        }
+
+        /* =========================================================
+           HERO — GL-3: 58.8% / 41.2% (1 : 1/√2) 2カラム
+                   min-height: 100vw/√2 相当 (70.7vh clamp)
+           ========================================================= */
+        .hero {
+            position: relative;
+            min-height: clamp(480px, 70.7vh, 800px);
+            background: linear-gradient(135deg, var(--color-primary-pale) 0%, #FFFFFF 100%);
+            overflow: hidden;
+        }
+
+        .hero__grid {
+            display: grid;
+            grid-template-columns: 58.8fr 41.2fr;      /* GL-3: 白銀比分割 */
+            gap: clamp(24px, 5vw, 64px);
+            align-items: center;
+            min-height: inherit;
+            padding-block: var(--sp-8);
+        }
+
+        .hero__content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-5);
+            max-width: 640px;
+        }
+
+        .hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--sp-2);
+            font-family: var(--font-en);
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+        }
+
+        .hero__eyebrow::before {
+            content: "";
+            width: 32px;
+            height: 2px;
+            background: var(--color-primary);
+        }
+
+        /* GL-5: ヒーローH1 に和欧混植 */
+        .hero__title {
+            font-family: var(--font-mixed);
+            font-size: var(--fs-hero);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: 0.01em;
+            color: var(--color-text);
+        }
+
+        .hero__title .en {
+            font-family: var(--font-en);
+            font-weight: 700;
+            color: var(--color-primary);
+            display: inline-block;
+            margin-right: 0.2em;
+        }
+
+        .hero__title .ja {
+            font-family: var(--font-ja);
+            font-weight: 700;
+        }
+
+        .hero__title-sub {
+            display: block;
+            font-family: var(--font-ja);
+            font-size: clamp(18px, 2.4vw, 28px);
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            margin-top: var(--sp-3);
+            line-height: 1.5;
+        }
+
+        .hero__lead {
+            font-family: var(--font-ja);
+            font-size: var(--fs-md);
+            line-height: 1.9;
+            color: var(--color-text-secondary);
+            max-width: 52ch;
+        }
+
+        .hero__ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--sp-3);
+            margin-top: var(--sp-3);
+        }
+
+        .hero__meta {
+            display: flex;
+            gap: var(--sp-6);
+            margin-top: var(--sp-5);
+            padding-top: var(--sp-5);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .hero__meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-0);
+        }
+
+        .hero__meta-num {
+            font-family: var(--font-en);
+            font-size: var(--fs-xl);
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1;
+            letter-spacing: 0.02em;
+        }
+
+        .hero__meta-label {
+            font-family: var(--font-ja);
+            font-size: var(--fs-xs);
+            font-weight: 500;
+            color: var(--color-text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        .hero__visual {
+            position: relative;
+            aspect-ratio: 1 / 1.414;                    /* GL-3: 白銀比 */
+            max-height: 640px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            outline: var(--wf-outline);
+            outline-offset: -1px;
+            background: linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-inverse);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero__visual-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--sp-3);
+            font-family: var(--font-en);
+            font-size: var(--fs-sm);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .hero__visual-icon {
+            width: 96px;
+            height: 68px;
+            opacity: 0.9;
+        }
+
+        /* =========================================================
+           SECTION 共通
+           ========================================================= */
+        .section {
+            padding-block: clamp(64px, 10vw, 128px);
+        }
+
+        .section--alt {
+            background: var(--color-bg-alt);
+        }
+
+        .section--dark {
+            background: var(--color-bg-dark);
+            color: var(--color-text-inverse);
+        }
+
+        .section__head {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-3);
+            margin-bottom: var(--sp-7);
+            max-width: 720px;
+        }
+
+        .section__eyebrow {
+            font-family: var(--font-en);
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+        }
+
+        .section__title {
+            font-family: var(--font-mixed);
+            font-size: clamp(28px, 4.5vw, 48px);
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: 0.02em;
+        }
+
+        .section__title .en {
+            display: block;
+            font-size: 0.6em;
+            color: var(--color-primary);
+            letter-spacing: 0.16em;
+            margin-bottom: var(--sp-1);
+        }
+
+        .section__lead {
+            font-family: var(--font-ja);
+            font-size: var(--fs-md);
+            line-height: 1.9;
+            color: var(--color-text-secondary);
+        }
+
+        /* =========================================================
+           ABOUT — 2カラム (58.8 / 41.2) 白銀比
+           ========================================================= */
+        .about__grid {
+            display: grid;
+            grid-template-columns: 58.8fr 41.2fr;      /* GL-3 */
+            gap: clamp(32px, 6vw, 80px);
+            align-items: start;
+        }
+
+        .about__text {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-4);
+        }
+
+        .about__text p {
+            font-family: var(--font-ja);
+            font-size: var(--fs-base);
+            line-height: 2;
+            color: var(--color-text-secondary);
+        }
+
+        .about__figure {
+            position: relative;
+            aspect-ratio: 1 / 1.414;                   /* GL-3: 白銀比 */
+            border-radius: var(--radius-lg);
+            background: linear-gradient(145deg, var(--color-primary-pale), var(--color-bg));
+            outline: var(--wf-outline);
+            outline-offset: -1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+            font-family: var(--font-en);
+            font-size: var(--fs-sm);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .about__stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: var(--sp-4);
+            margin-top: var(--sp-6);
+        }
+
+        .about__stat {
+            padding: var(--sp-4);
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-1);
+        }
+
+        .about__stat-num {
+            font-family: var(--font-en);
+            font-size: var(--fs-2xl);
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1;
+        }
+
+        .about__stat-label {
+            font-family: var(--font-ja);
+            font-size: var(--fs-sm);
+            color: var(--color-text-secondary);
+        }
+
+        /* =========================================================
+           SERVICES
+           ========================================================= */
+        .services__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--sp-5);
+        }
+
+        .service-card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--sp-6);
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-3);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 3px;
+            background: var(--color-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-base);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary-light);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card__num {
+            font-family: var(--font-en);
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--color-primary);
+        }
+
+        .service-card__icon {
+            width: 48px;
+            height: 48px;
+            padding: var(--sp-2);
+            background: var(--color-primary-pale);
+            color: var(--color-primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-card__title {
+            font-family: var(--font-mixed);
+            font-size: var(--fs-lg);
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .service-card__title .en {
+            display: block;
+            font-size: 0.6em;
+            color: var(--color-text-muted);
+            letter-spacing: 0.14em;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .service-card__desc {
+            font-family: var(--font-ja);
+            font-size: var(--fs-sm);
+            line-height: 1.85;
+            color: var(--color-text-secondary);
+        }
+
+        .service-card__link {
+            margin-top: auto;
+            padding-top: var(--sp-3);
+            font-family: var(--font-en);
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--sp-1);
+        }
+
+        .service-card__link:hover {
+            color: var(--color-primary-dark);
+        }
+
+        /* =========================================================
+           NEWS
+           ========================================================= */
+        .news__list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .news__item {
+            display: grid;
+            grid-template-columns: 120px 100px 1fr auto;
+            gap: var(--sp-4);
+            align-items: center;
+            padding: var(--sp-4) 0;
+            border-bottom: 1px solid var(--color-border);
+            transition: background var(--transition-base);
+        }
+
+        .news__item:hover {
+            background: var(--color-primary-pale);
+            padding-inline: var(--sp-3);
+        }
+
+        .news__date {
+            font-family: var(--font-en);
+            font-size: var(--fs-sm);
+            font-weight: 500;
+            color: var(--color-text-muted);
+            letter-spacing: 0.08em;
+        }
+
+        .news__tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-en);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: var(--color-primary-pale);
+            color: var(--color-primary);
+            justify-self: start;
+        }
+
+        .news__tag--press {
+            background: #FCE8E8;
+            color: var(--color-error);
+        }
+
+        .news__tag--info {
+            background: var(--color-primary-pale);
+            color: var(--color-primary);
+        }
+
+        .news__tag--event {
+            background: #FEF3E0;
+            color: var(--color-accent-dark);
+        }
+
+        .news__title {
+            font-family: var(--font-ja);
+            font-size: var(--fs-base);
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .news__more {
+            font-family: var(--font-en);
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+        }
+
+        /* =========================================================
+           CONTACT
+           ========================================================= */
+        .contact__inner {
+            display: grid;
+            grid-template-columns: 41.2fr 58.8fr;        /* GL-3 反転 */
+            gap: clamp(32px, 6vw, 80px);
+            align-items: start;
+            background: var(--color-bg);
+            border-radius: var(--radius-lg);
+            padding: clamp(32px, 6vw, 64px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact__aside {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-5);
+        }
+
+        .contact__aside h3 {
+            font-family: var(--font-mixed);
+            font-size: var(--fs-xl);
+        }
+
+        .contact__aside p {
+            font-family: var(--font-ja);
+            font-size: var(--fs-sm);
+            line-height: 1.9;
+            color: var(--color-text-secondary);
+        }
+
+        .contact__info-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-3);
+        }
+
+        .contact__info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .contact__info-label {
+            font-family: var(--font-en);
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+        }
+
+        .contact__info-value {
+            font-family: var(--font-ja);
+            font-size: var(--fs-base);
+            color: var(--color-text);
+        }
+
+        .contact__form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-4);
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-1);
+        }
+
+        .form-field__label {
+            font-family: var(--font-ja);
+            font-size: var(--fs-sm);
+            font-weight: 500;
+            color: var(--color-text);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--sp-1);
+        }
+
+        .form-field__label .req {
+            font-family: var(--font-en);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            padding: 2px 6px;
+            background: var(--color-error);
+            color: var(--color-text-inverse);
+            border-radius: var(--radius-sm);
+        }
+
+        .form-field__input,
+        .form-field__select,
+        .form-field__textarea {
+            font-family: var(--font-ja);
+            font-size: var(--fs-base);
+            padding: var(--sp-3);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            background: var(--color-bg-alt);
+            transition: all var(--transition-base);
+            width: 100%;
+        }
+
+        .form-field__input:focus,
+        .form-field__select:focus,
+        .form-field__textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: var(--color-bg);
+            box-shadow: 0 0 0 3px var(--color-primary-pale);
+        }
+
+        .form-field__textarea {
+            min-height: 140px;
+            resize: vertical;
+            line-height: 1.75;
+        }
+
+        .form-field__row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--sp-3);
+        }
+
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--sp-2);
+            font-family: var(--font-ja);
+            font-size: var(--fs-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .form-check input {
+            margin-top: 4px;
+        }
+
+        .contact__submit {
+            margin-top: var(--sp-3);
+            align-self: flex-start;
+        }
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+        .site-footer {
+            background: var(--color-bg-dark);
+            color: var(--color-text-inverse);
+            padding-block: var(--sp-8) var(--sp-5);
+        }
+
+        .site-footer__grid {
+            display: grid;
+            grid-template-columns: 41.2fr 58.8fr;    /* GL-3 白銀比 */
+            gap: clamp(32px, 6vw, 80px);
+            padding-bottom: var(--sp-7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .site-footer .logo {
+            outline-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .site-footer .logo__mark {
+            color: var(--color-primary-light);
+        }
+
+        .site-footer .logo__text {
+            color: var(--color-text-inverse);
+        }
+
+        .site-footer .logo__text .suffix {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .site-footer__brand {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-4);
+        }
+
+        .site-footer__desc {
+            font-family: var(--font-ja);
+            font-size: var(--fs-sm);
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.72);
+            max-width: 32ch;
+        }
+
+        .site-footer__nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: var(--sp-5);
+        }
+
+        .site-footer__nav-col h4 {
+            font-family: var(--font-en);
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-primary-light);
+            margin-bottom: var(--sp-3);
+        }
+
+        .site-footer__nav-col ul {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-2);
+        }
+
+        .site-footer__nav-col a {
+            font-family: var(--font-ja);
+            font-size: var(--fs-sm);
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        .site-footer__nav-col a:hover {
+            color: var(--color-primary-light);
+        }
+
+        .site-footer__bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--sp-4);
+            padding-top: var(--sp-4);
+            flex-wrap: wrap;
+        }
+
+        .site-footer__copy {
+            font-family: var(--font-en);
+            font-size: var(--fs-xs);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.56);
+        }
+
+        .site-footer__legal {
+            display: flex;
+            gap: var(--sp-4);
+        }
+
+        .site-footer__legal a {
+            font-family: var(--font-en);
+            font-size: var(--fs-xs);
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* =========================================================
+           WIREFRAME GUIDE — 右下バッジ / セクションラベル
+           本番移行時に削除
+           ========================================================= */
+        .wf-guide {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 999;
+            background: var(--color-bg-dark);
+            color: var(--color-text-inverse);
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            font-family: var(--font-en);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .wf-guide::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.24);
+            animation: wfPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes wfPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        .wf-guide__meta {
+            font-family: var(--font-en);
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            opacity: 0.6;
+            border-left: 1px solid rgba(255, 255, 255, 0.24);
+            padding-left: 8px;
+            margin-left: 4px;
+        }
+
+        /* セクションラベル（デバッグ用） */
+        .wf-label {
+            display: inline-block;
+            font-family: var(--font-en);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            padding: 2px 8px;
+            border: 1px dashed var(--color-primary);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--sp-2);
+        }
+
+        /* =========================================================
+           RESPONSIVE
+           ========================================================= */
+        @media (max-width: 960px) {
+            .hero__grid,
+            .about__grid,
+            .contact__inner,
+            .site-footer__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero__visual,
+            .about__figure {
+                max-width: 480px;
+                margin-inline: auto;
+            }
+
+            .news__item {
+                grid-template-columns: auto 1fr;
+                grid-template-rows: auto auto;
+                gap: var(--sp-2);
+            }
+
+            .news__date {
+                grid-column: 1;
+            }
+
+            .news__tag {
+                grid-column: 2;
+            }
+
+            .news__title {
+                grid-column: 1 / -1;
+            }
+
+            .news__more {
+                grid-column: 1 / -1;
+                justify-self: end;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .site-nav__list {
+                display: none;
+            }
+
+            .form-field__row {
+                grid-template-columns: 1fr;
+            }
+
+            .site-footer__bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero__meta {
+                flex-wrap: wrap;
+                gap: var(--sp-4);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- =========================================================
+         再利用SVGシンボル定義
+         GL-1 / GL-3: ロゴマークは 45×32 (≈ √2:1)
+         ========================================================= -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="logo-mark" viewBox="0 0 45 32">
+            <!-- Celeste ロゴプレースホルダ: 三日月 + 星 モチーフ -->
+            <path d="M22.5 2 C13 2 5 8.5 5 16 C5 23.5 13 30 22.5 30 C18 30 12 24 12 16 C12 8 18 2 22.5 2 Z"
+                  fill="currentColor" opacity="0.85"/>
+            <circle cx="34" cy="10" r="2.4" fill="currentColor"/>
+            <circle cx="39" cy="18" r="1.6" fill="currentColor" opacity="0.7"/>
+            <circle cx="34" cy="24" r="1.2" fill="currentColor" opacity="0.55"/>
+        </symbol>
+
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2"
+                  fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+
+        <symbol id="icon-strategy" viewBox="0 0 24 24">
+            <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"
+                  stroke="currentColor" stroke-width="1.8" fill="none"/>
+        </symbol>
+
+        <symbol id="icon-design" viewBox="0 0 24 24">
+            <path d="M12 3 L21 12 L12 21 L3 12 Z"
+                  stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+        </symbol>
+
+        <symbol id="icon-engineering" viewBox="0 0 24 24">
+            <path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 3l-4 18"
+                  stroke="currentColor" stroke-width="1.8" fill="none"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+
+        <symbol id="icon-hero" viewBox="0 0 96 68">
+            <path d="M48 6 C28 6 12 20 12 34 C12 48 28 62 48 62 C40 62 30 50 30 34 C30 18 40 6 48 6 Z"
+                  fill="currentColor" opacity="0.9"/>
+            <circle cx="72" cy="22" r="4" fill="currentColor"/>
+            <circle cx="82" cy="38" r="2.6" fill="currentColor" opacity="0.75"/>
+            <circle cx="72" cy="50" r="2" fill="currentColor" opacity="0.6"/>
+        </symbol>
+    </svg>
+
+    <!-- =========================================================
+         HEADER — GL-1: 横組みロゴ + ナビ + CTA
+         ========================================================= -->
+    <header class="site-header">
+        <div class="container">
+            <div class="site-header__inner">
+                <a href="#top" class="logo" aria-label="Celeste株式会社 ホームへ">
+                    <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+                    <span class="logo__text">
+                        Celeste<span class="suffix">株式会社</span>
+                    </span>
+                </a>
+
+                <nav class="site-nav" aria-label="グローバルナビゲーション">
+                    <ul class="site-nav__list">
+                        <li>
+                            <a href="#about" class="site-nav__link">
+                                About<span class="ja-sub">私たちについて</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services" class="site-nav__link">
+                                Services<span class="ja-sub">事業内容</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#news" class="site-nav__link">
+                                News<span class="ja-sub">お知らせ</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#contact" class="site-nav__link">
+                                Contact<span class="ja-sub">お問い合わせ</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn btn--primary">
+                        Contact Us
+                        <svg class="btn__arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- =====================================================
+             HERO — GL-3 白銀比 2カラム / GL-5 和欧混植 H1
+             ===================================================== -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero__grid">
+                    <div class="hero__content">
+                        <span class="wf-label">Hero — 58.8 / 41.2</span>
+                        <span class="hero__eyebrow">Since 2018 — Tokyo</span>
+                        <h1 class="hero__title" id="hero-title">
+                            <span class="en">Celeste</span><span class="ja">株式会社</span>
+                            <span class="hero__title-sub">
+                                星のように、まっすぐ届ける<br>
+                                デザインとテクノロジー。
+                            </span>
+                        </h1>
+                        <p class="hero__lead">
+                            私たちは、ブランドの本質を捉え、テクノロジーで最適な体験へと翻訳するデザインパートナーです。
+                            戦略・デザイン・実装を一気通貫で伴走し、事業の推進力となるプロダクトを共に創ります。
+                        </p>
+                        <div class="hero__ctas">
+                            <a href="#services" class="btn btn--primary btn--lg">
+                                View Services
+                                <svg class="btn__arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                            </a>
+                            <a href="#contact" class="btn btn--outline btn--lg">
+                                Get in Touch
+                            </a>
+                        </div>
+                        <dl class="hero__meta">
+                            <div class="hero__meta-item">
+                                <dt class="hero__meta-label">Projects</dt>
+                                <dd class="hero__meta-num">120<span style="font-size:0.5em">+</span></dd>
+                            </div>
+                            <div class="hero__meta-item">
+                                <dt class="hero__meta-label">Clients</dt>
+                                <dd class="hero__meta-num">45<span style="font-size:0.5em">+</span></dd>
+                            </div>
+                            <div class="hero__meta-item">
+                                <dt class="hero__meta-label">Years</dt>
+                                <dd class="hero__meta-num">7</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="hero__visual" aria-hidden="true">
+                        <div class="hero__visual-placeholder">
+                            <svg class="hero__visual-icon"><use href="#icon-hero"/></svg>
+                            <span>Key Visual / 1 : √2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             ABOUT — 会社概要 (白銀比 2カラム)
+             ===================================================== -->
+        <section class="section section--alt" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about__grid">
+                    <div class="about__text">
+                        <div class="section__head">
+                            <span class="wf-label">About — 58.8 / 41.2</span>
+                            <span class="section__eyebrow">About Us</span>
+                            <h2 class="section__title" id="about-title">
+                                <span class="en">Our Vision</span>
+                                本質を、まっすぐに。
+                            </h2>
+                        </div>
+                        <p>
+                            Celeste株式会社は、2018年の創業以来、
+                            事業戦略・ブランド設計・プロダクト開発を横断する
+                            <strong>統合型デザインファーム</strong>として活動しています。
+                        </p>
+                        <p>
+                            単なる制作会社ではなく、クライアントの意思決定に深く踏み込むパートナーとして、
+                            リサーチから運用改善まで、事業の全ライフサイクルに寄り添います。
+                            経営視点と現場感覚の両方を持ち合わせたチームが、
+                            プロジェクトの初期段階から並走することで、
+                            短期成果と長期資産の両立を実現します。
+                        </p>
+                        <p>
+                            私たちが大切にしているのは、<strong>「本質を、まっすぐに」</strong>という言葉。
+                            装飾ではなく構造で、印象ではなく体験で、事業の価値を伝えることを目指しています。
+                        </p>
+                        <div class="about__stats">
+                            <div class="about__stat">
+                                <span class="about__stat-num">2018</span>
+                                <span class="about__stat-label">創業年</span>
+                            </div>
+                            <div class="about__stat">
+                                <span class="about__stat-num">32</span>
+                                <span class="about__stat-label">従業員数</span>
+                            </div>
+                            <div class="about__stat">
+                                <span class="about__stat-num">98<span style="font-size:0.5em">%</span></span>
+                                <span class="about__stat-label">継続率</span>
+                            </div>
+                        </div>
+                    </div>
+                    <figure class="about__figure" aria-label="オフィス外観のプレースホルダー">
+                        Image · 1 : √2
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SERVICES
+             ===================================================== -->
+        <section class="section" id="services" aria-labelledby="services-title">
+            <div class="container">
+                <div class="section__head">
+                    <span class="wf-label">Services</span>
+                    <span class="section__eyebrow">What We Do</span>
+                    <h2 class="section__title" id="services-title">
+                        <span class="en">Our Services</span>
+                        3つの専門領域
+                    </h2>
+                    <p class="section__lead">
+                        戦略立案からデザイン・開発・運用まで、
+                        事業のあらゆるフェーズで最適なアプローチを提供します。
+                    </p>
+                </div>
+
+                <div class="services__grid">
+                    <article class="service-card">
+                        <span class="service-card__num">01 / Strategy</span>
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <use href="#icon-strategy"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">
+                            <span class="en">Brand Strategy</span>
+                            ブランド戦略
+                        </h3>
+                        <p class="service-card__desc">
+                            市場調査・ユーザーリサーチを土台に、
+                            ブランドポジショニング、コアメッセージ、
+                            ビジュアルアイデンティティを一貫設計。
+                            事業の指針となる強固な戦略基盤を構築します。
+                        </p>
+                        <a href="#" class="service-card__link">
+                            Read More
+                            <svg class="btn__arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-card__num">02 / Design</span>
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <use href="#icon-design"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">
+                            <span class="en">UI / UX Design</span>
+                            体験設計とデザイン
+                        </h3>
+                        <p class="service-card__desc">
+                            ユーザーの体験全体を俯瞰したUXアーキテクチャと、
+                            ブランドの世界観を宿すUIデザインを両立。
+                            プロトタイピングを通じて、
+                            実装前に体験の質を検証・磨き上げます。
+                        </p>
+                        <a href="#" class="service-card__link">
+                            Read More
+                            <svg class="btn__arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-card__num">03 / Engineering</span>
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <use href="#icon-engineering"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">
+                            <span class="en">Engineering</span>
+                            プロダクト開発
+                        </h3>
+                        <p class="service-card__desc">
+                            Web / モバイル / システム開発を、
+                            モダンなアーキテクチャで設計・実装。
+                            アクセシビリティとパフォーマンスを両立し、
+                            長く育てられるプロダクトへ仕立てます。
+                        </p>
+                        <a href="#" class="service-card__link">
+                            Read More
+                            <svg class="btn__arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             NEWS
+             ===================================================== -->
+        <section class="section section--alt" id="news" aria-labelledby="news-title">
+            <div class="container">
+                <div class="section__head">
+                    <span class="wf-label">News</span>
+                    <span class="section__eyebrow">Latest News</span>
+                    <h2 class="section__title" id="news-title">
+                        <span class="en">News &amp; Updates</span>
+                        お知らせ
+                    </h2>
+                </div>
+
+                <ul class="news__list">
+                    <li class="news__item">
+                        <a href="#" style="display:contents">
+                            <time class="news__date" datetime="2026-08-14">2026.08.14</time>
+                            <span class="news__tag news__tag--press">Press</span>
+                            <p class="news__title">
+                                <span class="en">Series&nbsp;B</span> 資金調達完了のお知らせ — 累計調達額15億円
+                            </p>
+                            <span class="news__more">Read →</span>
+                        </a>
+                    </li>
+                    <li class="news__item">
+                        <a href="#" style="display:contents">
+                            <time class="news__date" datetime="2026-07-30">2026.07.30</time>
+                            <span class="news__tag news__tag--info">Info</span>
+                            <p class="news__title">
+                                大阪オフィス開設のお知らせ — <span class="en">Osaka&nbsp;Studio</span> オープン
+                            </p>
+                            <span class="news__more">Read →</span>
+                        </a>
+                    </li>
+                    <li class="news__item">
+                        <a href="#" style="display:contents">
+                            <time class="news__date" datetime="2026-07-08">2026.07.08</time>
+                            <span class="news__tag news__tag--event">Event</span>
+                            <p class="news__title">
+                                <span class="en">Design&nbsp;Meetup&nbsp;Vol.05</span> 開催のお知らせ
+                            </p>
+                            <span class="news__more">Read →</span>
+                        </a>
+                    </li>
+                    <li class="news__item">
+                        <a href="#" style="display:contents">
+                            <time class="news__date" datetime="2026-06-22">2026.06.22</time>
+                            <span class="news__tag news__tag--info">Info</span>
+                            <p class="news__title">
+                                コーポレートサイトをリニューアルしました
+                            </p>
+                            <span class="news__more">Read →</span>
+                        </a>
+                    </li>
+                    <li class="news__item">
+                        <a href="#" style="display:contents">
+                            <time class="news__date" datetime="2026-05-11">2026.05.11</time>
+                            <span class="news__tag news__tag--press">Press</span>
+                            <p class="news__title">
+                                <span class="en">Good&nbsp;Design&nbsp;Award&nbsp;2026</span> 受賞のお知らせ
+                            </p>
+                            <span class="news__more">Read →</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div style="text-align:center; margin-top:var(--sp-6)">
+                    <a href="#" class="btn btn--outline">
+                        View All News
+                        <svg class="btn__arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             CONTACT
+             ===================================================== -->
+        <section class="section" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="section__head">
+                    <span class="wf-label">Contact — 41.2 / 58.8</span>
+                    <span class="section__eyebrow">Get in Touch</span>
+                    <h2 class="section__title" id="contact-title">
+                        <span class="en">Contact Us</span>
+                        お問い合わせ
+                    </h2>
+                    <p class="section__lead">
+                        プロジェクトのご相談、採用に関するお問い合わせは、下記フォームよりご連絡ください。
+                        通常2営業日以内に担当者よりご返信いたします。
+                    </p>
+                </div>
+
+                <div class="contact__inner">
+                    <aside class="contact__aside">
+                        <h3>
+                            <span class="en" style="display:block; font-size:0.6em; color:var(--color-primary); letter-spacing:0.16em;">Reach Us</span>
+                            まずはお気軽にご連絡ください
+                        </h3>
+                        <p>
+                            お打ち合わせ・オンラインミーティングも可能です。
+                            プロジェクトの規模や段階を問わず、まずはご相談ください。
+                        </p>
+                        <div class="contact__info-list">
+                            <div class="contact__info-item">
+                                <span class="contact__info-label">Email</span>
+                                <span class="contact__info-value">contact@celeste.example.jp</span>
+                            </div>
+                            <div class="contact__info-item">
+                                <span class="contact__info-label">Tel</span>
+                                <span class="contact__info-value">03-0000-0000（平日 10:00 – 18:00）</span>
+                            </div>
+                            <div class="contact__info-item">
+                                <span class="contact__info-label">Address</span>
+                                <span class="contact__info-value">
+                                    〒150-0001<br>
+                                    東京都渋谷区神宮前 X-X-X<br>
+                                    Celeste Building 4F
+                                </span>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <form class="contact__form" novalidate>
+                        <div class="form-field__row">
+                            <div class="form-field">
+                                <label class="form-field__label" for="f-name">
+                                    お名前 <span class="req">Required</span>
+                                </label>
+                                <input class="form-field__input" type="text" id="f-name" name="name" required>
+                            </div>
+                            <div class="form-field">
+                                <label class="form-field__label" for="f-company">
+                                    会社名
+                                </label>
+                                <input class="form-field__input" type="text" id="f-company" name="company">
+                            </div>
+                        </div>
+
+                        <div class="form-field__row">
+                            <div class="form-field">
+                                <label class="form-field__label" for="f-email">
+                                    Email <span class="req">Required</span>
+                                </label>
+                                <input class="form-field__input" type="email" id="f-email" name="email" required>
+                            </div>
+                            <div class="form-field">
+                                <label class="form-field__label" for="f-tel">
+                                    電話番号
+                                </label>
+                                <input class="form-field__input" type="tel" id="f-tel" name="tel">
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-field__label" for="f-subject">
+                                お問い合わせ種別 <span class="req">Required</span>
+                            </label>
+                            <select class="form-field__select" id="f-subject" name="subject" required>
+                                <option value="">選択してください</option>
+                                <option value="project">プロジェクトのご相談</option>
+                                <option value="recruit">採用について</option>
+                                <option value="press">取材・掲載依頼</option>
+                                <option value="other">その他</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-field__label" for="f-message">
+                                お問い合わせ内容 <span class="req">Required</span>
+                            </label>
+                            <textarea class="form-field__textarea" id="f-message" name="message" required></textarea>
+                        </div>
+
+                        <label class="form-check">
+                            <input type="checkbox" required>
+                            <span><a href="#" style="color:var(--color-primary); text-decoration:underline">プライバシーポリシー</a>に同意します</span>
+                        </label>
+
+                        <button type="submit" class="btn btn--primary btn--lg contact__submit">
+                            Send Message
+                            <svg class="btn__arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER — GL-1: 横組みロゴ再配置
+         ========================================================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div class="site-footer__brand">
+                    <a href="#top" class="logo" aria-label="Celeste株式会社 トップへ">
+                        <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+                        <span class="logo__text">
+                            Celeste<span class="suffix">株式会社</span>
+                        </span>
+                    </a>
+                    <p class="site-footer__desc">
+                        本質を、まっすぐに。
+                        戦略・デザイン・実装を横断し、事業の推進力となるプロダクトを共に創ります。
+                    </p>
+                </div>
+
+                <nav class="site-footer__nav" aria-label="フッターナビゲーション">
+                    <div class="site-footer__nav-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#about">私たちについて</a></li>
+                            <li><a href="#">代表メッセージ</a></li>
+                            <li><a href="#">アクセス</a></li>
+                            <li><a href="#">採用情報</a></li>
+                        </ul>
+                    </div>
+                    <div class="site-footer__nav-col">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#">ブランド戦略</a></li>
+                            <li><a href="#">UI / UXデザイン</a></li>
+                            <li><a href="#">プロダクト開発</a></li>
+                            <li><a href="#">運用パートナー</a></li>
+                        </ul>
+                    </div>
+                    <div class="site-footer__nav-col">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#news">お知らせ</a></li>
+                            <li><a href="#">事例</a></li>
+                            <li><a href="#">ブログ</a></li>
+                            <li><a href="#">ダウンロード</a></li>
+                        </ul>
+                    </div>
+                    <div class="site-footer__nav-col">
+                        <h4>Follow</h4>
+                        <ul>
+                            <li><a href="#">Twitter / X</a></li>
+                            <li><a href="#">LinkedIn</a></li>
+                            <li><a href="#">Instagram</a></li>
+                            <li><a href="#">note</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="site-footer__bottom">
+                <small class="site-footer__copy">
+                    © 2026 Celeste, Inc. All Rights Reserved.
+                </small>
+                <ul class="site-footer__legal">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         WIREFRAME GUIDE (本番リリース時に削除)
+         ========================================================= -->
+    <div class="wf-guide" role="status" aria-label="ワイヤーフレームガイド">
+        Wireframe Mode
+        <span class="wf-guide__meta">GL1–5 / 1:√2</span>
+    </div>
+</body>
+</html>
